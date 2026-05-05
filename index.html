@@ -9,23 +9,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --black:    #000000;
-      --bg:       #080c14;
-      --bg2:      #0d1420;
-      --bg3:      #111927;
-      --navy:     #0a1628;
-      --blue:     #1e3a8a;
-      --blue-mid: #1d4ed8;
-      --blue-bright: #3b82f6;
-      --cyan:     #06b6d4;
-      --white:    #ffffff;
-      --white-dim:#e2e8f0;
-      --gray:     #94a3b8;
-      --gray-dim: #475569;
-      --border:   rgba(30,58,138,0.4);
-      --border2:  rgba(59,130,246,0.25);
-      --glow-blue: 0 0 30px rgba(59,130,246,0.2);
-      --glow-cyan: 0 0 30px rgba(6,182,212,0.2);
+      --bg:           #060a12;
+      --bg2:          #0b1120;
+      --bg3:          #0f1729;
+      --blue:         #1e3a8a;
+      --blue-mid:     #1d4ed8;
+      --blue-bright:  #3b82f6;
+      --cyan:         #06b6d4;
+      --white:        #ffffff;
+      --white-dim:    #e2e8f0;
+      --gray:         #94a3b8;
+      --gray-dim:     #475569;
+      --border:       rgba(30,58,138,0.4);
+      --border2:      rgba(59,130,246,0.25);
+      --border-cyan:  rgba(6,182,212,0.3);
+      --glow-blue:    0 0 40px rgba(59,130,246,0.18);
+      --glow-cyan:    0 0 40px rgba(6,182,212,0.18);
+      --glow-sm:      0 0 16px rgba(59,130,246,0.25);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,34 +40,38 @@
       overflow-x: hidden;
     }
 
-    /* ── ANIMATED STAR BACKGROUND ── */
+    /* ── STARS ── */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background-image:
-        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
-        radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.25) 0%, transparent 100%),
-        radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.35) 0%, transparent 100%),
-        radial-gradient(1px 1px at 20% 85%, rgba(255,255,255,0.2) 0%, transparent 100%),
-        radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.3) 0%, transparent 100%),
-        radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.25) 0%, transparent 100%),
-        radial-gradient(2px 2px at 15% 50%, rgba(59,130,246,0.3) 0%, transparent 100%),
-        radial-gradient(2px 2px at 75% 25%, rgba(6,182,212,0.25) 0%, transparent 100%);
+        radial-gradient(1px 1px at  8% 15%, rgba(255,255,255,0.55) 0%, transparent 100%),
+        radial-gradient(1px 1px at 18% 72%, rgba(255,255,255,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 27% 40%, rgba(255,255,255,0.45) 0%, transparent 100%),
+        radial-gradient(1px 1px at 38% 88%, rgba(255,255,255,0.25) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45%  5%, rgba(255,255,255,0.50) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 55%, rgba(255,255,255,0.30) 0%, transparent 100%),
+        radial-gradient(1px 1px at 63% 28%, rgba(255,255,255,0.40) 0%, transparent 100%),
+        radial-gradient(1px 1px at 72% 78%, rgba(255,255,255,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 82% 12%, rgba(255,255,255,0.45) 0%, transparent 100%),
+        radial-gradient(1px 1px at 93% 62%, rgba(255,255,255,0.30) 0%, transparent 100%),
+        radial-gradient(2px 2px at 14% 48%, rgba(59,130,246,0.40) 0%, transparent 100%),
+        radial-gradient(2px 2px at 48% 33%, rgba(6,182,212,0.35)  0%, transparent 100%),
+        radial-gradient(2px 2px at 78% 22%, rgba(59,130,246,0.30) 0%, transparent 100%),
+        radial-gradient(2px 2px at 92% 85%, rgba(6,182,212,0.25)  0%, transparent 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* ── GRID LINES ── */
+    /* ── GRID ── */
     body::after {
       content: '';
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(30,58,138,0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30,58,138,0.06) 1px, transparent 1px);
+        linear-gradient(rgba(30,58,138,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,58,138,0.055) 1px, transparent 1px);
       background-size: 60px 60px;
       pointer-events: none;
       z-index: 0;
@@ -78,9 +82,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8,12,20,0.92);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(6,10,18,0.88);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(30,58,138,0.5);
     }
     .nav-inner {
       max-width: 1100px;
@@ -94,23 +98,23 @@
     .nav-logo {
       font-family: 'Orbitron', sans-serif;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--cyan);
       text-decoration: none;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
     .nav-logo::before {
       content: '';
       width: 8px; height: 8px;
       border-radius: 50%;
       background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      animation: blink 2s infinite;
+      box-shadow: 0 0 10px var(--cyan), 0 0 20px rgba(6,182,212,0.4);
+      animation: blink 2.5s ease-in-out infinite;
     }
-    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.3;transform:scale(0.7)} }
 
     .nav-links { display: flex; gap: 0; list-style: none; }
     .nav-links a {
@@ -118,13 +122,24 @@
       padding: 0 1rem;
       height: 58px;
       line-height: 58px;
-      color: var(--gray);
+      color: var(--gray-dim);
       text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
       transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 1rem; right: 1rem;
+      height: 2px;
+      background: var(--cyan);
+      transform: scaleX(0);
+      transition: transform 0.25s;
     }
     .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
 
     /* ── HERO ── */
     .hero {
@@ -136,412 +151,344 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 6rem 2rem 4rem;
+      padding: 6rem 2rem 5rem;
       overflow: hidden;
     }
 
-    /* big glow blobs */
     .blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(100px);
+      filter: blur(110px);
       pointer-events: none;
     }
-    .blob-1 {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(29,78,216,0.25) 0%, transparent 70%);
-      top: 5%; left: 10%;
-      animation: float1 8s ease-in-out infinite;
-    }
-    .blob-2 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(6,182,212,0.15) 0%, transparent 70%);
-      bottom: 10%; right: 5%;
-      animation: float2 10s ease-in-out infinite;
-    }
-    .blob-3 {
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(30,58,138,0.2) 0%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-    }
+    .blob-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(29,78,216,0.22) 0%, transparent 70%); top: -5%; left: 5%; animation: float1 9s ease-in-out infinite; }
+    .blob-2 { width: 450px; height: 450px; background: radial-gradient(circle, rgba(6,182,212,0.14) 0%, transparent 70%); bottom: 5%; right: 3%; animation: float2 11s ease-in-out infinite; }
+    .blob-3 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(30,58,138,0.18) 0%, transparent 70%); top: 55%; left: 48%; transform: translate(-50%,-50%); animation: float3 7s ease-in-out infinite; }
 
-    @keyframes float1 {
-      0%,100% { transform: translate(0,0); }
-      50% { transform: translate(30px,-20px); }
-    }
-    @keyframes float2 {
-      0%,100% { transform: translate(0,0); }
-      50% { transform: translate(-20px,30px); }
-    }
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(35px,-25px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-25px,35px)} }
+    @keyframes float3 { 0%,100%{transform:translate(-50%,-50%)} 50%{transform:translate(-48%,-52%)} }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      border: 1px solid rgba(6,182,212,0.4);
+      border: 1px solid var(--border-cyan);
       border-radius: 4px;
-      padding: 5px 16px;
+      padding: 6px 18px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
       color: var(--cyan);
-      margin-bottom: 2rem;
+      margin-bottom: 2.2rem;
       animation: fadeUp 0.8s ease both;
-      background: rgba(6,182,212,0.05);
+      background: rgba(6,182,212,0.06);
+      box-shadow: 0 0 20px rgba(6,182,212,0.1);
     }
 
     h1 {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      font-size: clamp(2.1rem, 5.5vw, 4.6rem);
       font-weight: 900;
       line-height: 1.1;
-      letter-spacing: -0.01em;
       color: var(--white);
-      animation: fadeUp 0.8s ease 0.1s both;
+      animation: fadeUp 0.8s ease 0.12s both;
+      text-shadow: 0 0 60px rgba(59,130,246,0.15);
     }
     h1 .line2 {
       display: block;
-      background: linear-gradient(90deg, var(--blue-bright), var(--cyan));
+      background: linear-gradient(100deg, var(--blue-bright) 20%, var(--cyan) 80%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      filter: drop-shadow(0 0 24px rgba(6,182,212,0.35));
     }
 
     .hero-sub {
-      max-width: 540px;
+      max-width: 520px;
       color: var(--gray);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 300;
-      margin-top: 1.5rem;
-      animation: fadeUp 0.8s ease 0.2s both;
+      margin-top: 1.6rem;
+      animation: fadeUp 0.8s ease 0.22s both;
     }
 
     .hero-stats {
       display: flex;
       gap: 1px;
       margin-top: 3.5rem;
-      animation: fadeUp 0.8s ease 0.3s both;
-      border: 1px solid var(--border2);
-      border-radius: 8px;
+      animation: fadeUp 0.8s ease 0.32s both;
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: 10px;
       overflow: hidden;
+      box-shadow: 0 0 40px rgba(59,130,246,0.08), inset 0 1px 0 rgba(255,255,255,0.04);
     }
     .stat {
       flex: 1;
-      padding: 1.2rem 1.5rem;
+      padding: 1.3rem 1.5rem;
       text-align: center;
-      background: rgba(13,20,32,0.8);
+      background: rgba(11,17,32,0.9);
       border-right: 1px solid var(--border);
+      transition: background 0.25s;
     }
+    .stat:hover { background: rgba(29,78,216,0.1); }
     .stat:last-child { border-right: none; }
-    .stat-n {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--blue-bright);
-      display: block;
-    }
-    .stat-l {
-      font-size: 0.7rem;
-      color: var(--gray-dim);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+    .stat-n { font-family: 'Orbitron', sans-serif; font-size: 1.9rem; font-weight: 700; color: var(--blue-bright); display: block; text-shadow: 0 0 20px rgba(59,130,246,0.4); }
+    .stat-l { font-size: 0.68rem; color: var(--gray-dim); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; display: block; }
 
     .scroll-down {
       position: absolute;
-      bottom: 2rem;
-      left: 50%;
+      bottom: 2.2rem; left: 50%;
       transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      color: var(--gray-dim);
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--gray-dim); font-size: 0.62rem; letter-spacing: 0.2em;
       font-family: 'Orbitron', sans-serif;
-      animation: fadeUp 1s ease 0.8s both;
+      animation: fadeUp 1s ease 0.9s both;
     }
-    .chevron {
-      width: 20px; height: 20px;
-      border-right: 2px solid var(--blue-mid);
-      border-bottom: 2px solid var(--blue-mid);
-      transform: rotate(45deg);
-      animation: bounce 1.5s infinite;
-    }
-    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(5px)} }
-    @keyframes fadeUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:none} }
+    .chevron { width: 18px; height: 18px; border-right: 2px solid rgba(59,130,246,0.6); border-bottom: 2px solid rgba(59,130,246,0.6); transform: rotate(45deg); animation: bounce 1.6s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(6px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:none} }
 
     /* ── LAYOUT ── */
     section { position: relative; z-index: 1; }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 5rem 2rem;
-    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
 
-    .sec-tag {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.62rem;
-      letter-spacing: 0.25em;
-      color: var(--cyan);
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-      display: block;
-    }
-    h2 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.2;
-      margin-bottom: 0.8rem;
-    }
-    .sec-desc {
-      color: var(--gray);
-      max-width: 560px;
-      margin-bottom: 2.5rem;
-      font-size: 0.95rem;
-    }
+    .sec-tag { font-family: 'Orbitron', sans-serif; font-size: 0.6rem; letter-spacing: 0.28em; color: var(--cyan); text-transform: uppercase; margin-bottom: 0.7rem; display: block; }
+    h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.35rem, 3.2vw, 2.1rem); font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 0.85rem; }
+    .sec-desc { color: var(--gray); max-width: 560px; margin-bottom: 2.8rem; font-size: 0.95rem; line-height: 1.75; }
 
     /* ── DIVIDER ── */
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border2), transparent);
-      position: relative;
-      z-index: 1;
-    }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border2), transparent); position: relative; z-index: 1; }
 
     /* ── CARD ── */
     .card {
-      background: var(--bg2);
+      background: linear-gradient(145deg, var(--bg2), var(--bg3));
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.8rem;
+      border-radius: 12px;
+      padding: 1.9rem;
       transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
       position: relative;
       overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+      opacity: 0; transition: opacity 0.3s;
     }
     .card::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(59,130,246,0.03) 0%, transparent 60%);
+      background: linear-gradient(135deg, rgba(59,130,246,0.04) 0%, transparent 55%);
       pointer-events: none;
     }
-    .card:hover {
-      border-color: var(--blue-mid);
-      transform: translateY(-3px);
-      box-shadow: var(--glow-blue);
-    }
-    .card-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      display: block;
-    }
-    h3 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--white);
-      letter-spacing: 0.05em;
-      margin-bottom: 0.6rem;
-    }
+    .card:hover { border-color: rgba(59,130,246,0.5); transform: translateY(-4px); box-shadow: var(--glow-blue); }
+    .card:hover::before { opacity: 1; }
+    .card-icon { font-size: 2.1rem; margin-bottom: 1rem; display: block; }
+    h3 { font-family: 'Orbitron', sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--white); letter-spacing: 0.06em; margin-bottom: 0.65rem; }
     .card p { color: var(--gray); font-size: 0.9rem; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit,minmax(270px,1fr)); gap: 1.1rem; }
 
     /* ── NUMBERED LIST ── */
-    .num-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .num-list { display: flex; flex-direction: column; gap: 0.75rem; }
     .num-item {
-      display: flex;
-      gap: 1.2rem;
-      align-items: flex-start;
-      padding: 1.2rem 1.5rem;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color 0.3s;
+      display: flex; gap: 1.3rem; align-items: flex-start;
+      padding: 1.25rem 1.6rem;
+      background: linear-gradient(145deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--border); border-radius: 10px;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
     }
-    .num-item:hover { border-color: var(--blue-mid); }
+    .num-item::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--blue-bright), var(--cyan));
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .num-item:hover { border-color: rgba(59,130,246,0.45); transform: translateX(4px); box-shadow: var(--glow-sm); }
+    .num-item:hover::before { opacity: 1; }
     .num-badge {
-      flex-shrink: 0;
-      width: 32px; height: 32px;
-      border-radius: 4px;
-      background: rgba(29,78,216,0.2);
-      border: 1px solid var(--blue-mid);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--blue-bright);
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 6px;
+      background: rgba(29,78,216,0.18); border: 1px solid rgba(59,130,246,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', sans-serif; font-size: 0.72rem; font-weight: 700;
+      color: var(--blue-bright); box-shadow: 0 0 12px rgba(59,130,246,0.15);
     }
-    .num-item h3 { font-size: 0.85rem; margin-bottom: 0.3rem; }
-    .num-item p { color: var(--gray); font-size: 0.87rem; }
+    .num-item h3 { font-size: 0.84rem; margin-bottom: 0.3rem; }
+    .num-item p { color: var(--gray); font-size: 0.875rem; }
 
     /* ── PRO CON ── */
-    .pro { color: #4ade80; font-size: 0.85rem; }
-    .con { color: #f87171; font-size: 0.85rem; }
+    .pro { color: #4ade80; font-size: 0.84rem; }
+    .con { color: #f87171; font-size: 0.84rem; }
 
     /* ── CHALLENGE ── */
-    .challenge-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 0.8rem; }
+    .challenge-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 0.85rem; }
     .challenge-item {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--blue-bright);
-      border-radius: 0 8px 8px 0;
-      padding: 1.1rem 1.4rem;
-      transition: border-color 0.3s;
+      background: linear-gradient(145deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--border); border-left: 3px solid var(--blue-bright);
+      border-radius: 0 10px 10px 0; padding: 1.2rem 1.5rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
     }
-    .challenge-item:hover { border-color: var(--cyan); border-left-color: var(--cyan); }
-    .challenge-item h3 { font-size: 0.82rem; color: var(--white-dim); margin-bottom: 0.3rem; }
+    .challenge-item:hover { border-color: var(--cyan); border-left-color: var(--cyan); box-shadow: var(--glow-cyan); }
+    .challenge-item h3 { font-size: 0.82rem; color: var(--white-dim); margin-bottom: 0.35rem; }
     .challenge-item p { color: var(--gray); font-size: 0.82rem; }
 
     /* ── TABLE ── */
-    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 0 30px rgba(30,58,138,0.12); }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    thead tr { background: rgba(29,78,216,0.12); }
-    th {
-      padding: 0.9rem 1.2rem;
-      text-align: left;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      border-bottom: 1px solid var(--border2);
-    }
-    td {
-      padding: 0.9rem 1.2rem;
-      color: var(--gray);
-      border-bottom: 1px solid rgba(30,58,138,0.15);
-    }
+    thead tr { background: linear-gradient(90deg, rgba(29,78,216,0.2), rgba(6,182,212,0.08)); }
+    th { padding: 1rem 1.3rem; text-align: left; font-family: 'Orbitron', sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cyan); border-bottom: 1px solid var(--border2); }
+    td { padding: 0.95rem 1.3rem; color: var(--gray); border-bottom: 1px solid rgba(30,58,138,0.15); transition: background 0.2s; }
     td:first-child { color: var(--white-dim); font-weight: 500; }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover td { background: rgba(29,78,216,0.05); }
+    tbody tr:hover td { background: rgba(29,78,216,0.06); }
 
     /* ── STAT ROW ── */
     .stat-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 1rem; margin-top: 2rem; }
     .stat-box {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      text-align: center;
+      background: linear-gradient(145deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.7rem 1.5rem;
+      text-align: center; transition: transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
     }
-    .stat-big { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 900; line-height: 1; }
-    .stat-big.red { color: #f87171; }
-    .stat-big.orange { color: #fb923c; }
-    .stat-big.blue { color: var(--blue-bright); }
-    .stat-box-label { color: var(--gray-dim); font-size: 0.78rem; margin-top: 0.5rem; }
+    .stat-box::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; opacity: 0; transition: opacity 0.3s; }
+    .stat-box:hover { transform: translateY(-4px); }
+    .stat-box:nth-child(1)::after { background: linear-gradient(90deg, transparent, #f87171, transparent); }
+    .stat-box:nth-child(2)::after { background: linear-gradient(90deg, transparent, #fb923c, transparent); }
+    .stat-box:nth-child(3)::after { background: linear-gradient(90deg, transparent, var(--blue-bright), transparent); }
+    .stat-box:hover::after { opacity: 1; }
+    .stat-big { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 900; line-height: 1; }
+    .stat-big.red   { color: #f87171; text-shadow: 0 0 20px rgba(248,113,113,0.35); }
+    .stat-big.orange{ color: #fb923c; text-shadow: 0 0 20px rgba(251,146,60,0.35); }
+    .stat-big.blue  { color: var(--blue-bright); text-shadow: 0 0 20px rgba(59,130,246,0.4); }
+    .stat-box-label { color: var(--gray-dim); font-size: 0.78rem; margin-top: 0.6rem; line-height: 1.4; }
 
     /* ── PHASE CARDS ── */
-    .phase-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1rem; }
+    .phase-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1.1rem; }
     .phase-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--blue-bright);
-      border-radius: 0 0 8px 8px;
-      padding: 1.8rem;
-      position: relative;
-      transition: box-shadow 0.3s;
+      background: linear-gradient(160deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.9rem; position: relative;
+      transition: box-shadow 0.3s, transform 0.3s; overflow: hidden;
     }
-    .phase-card:hover { box-shadow: var(--glow-blue); }
-    .phase-num {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.65rem;
-      color: var(--blue-bright);
-      letter-spacing: 0.2em;
-      margin-bottom: 0.5rem;
+    .phase-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--cyan));
     }
-    .phase-card h3 { font-size: 1.1rem; color: var(--white); margin-bottom: 1rem; }
+    .phase-card:hover { box-shadow: var(--glow-blue); transform: translateY(-4px); }
+    .phase-num { font-family: 'Orbitron', sans-serif; font-size: 0.62rem; color: var(--blue-bright); letter-spacing: 0.22em; margin-bottom: 0.6rem; opacity: 0.85; }
+    .phase-card h3 { font-size: 1.1rem; color: var(--white); margin-bottom: 1.1rem; }
     .phase-list { list-style: none; }
-    .phase-list li {
-      padding: 0.35rem 0;
-      color: var(--gray);
-      font-size: 0.87rem;
-      display: flex;
-      gap: 0.6rem;
-    }
-    .phase-list li::before { content: '▸'; color: var(--blue-bright); flex-shrink: 0; }
+    .phase-list li { padding: 0.4rem 0; color: var(--gray); font-size: 0.875rem; display: flex; gap: 0.6rem; border-bottom: 1px solid rgba(30,58,138,0.12); }
+    .phase-list li:last-child { border-bottom: none; }
+    .phase-list li::before { content: '▸'; color: var(--cyan); flex-shrink: 0; margin-top: 2px; }
 
     /* ── MATURITY ── */
     .maturity { display: flex; gap: 1rem; position: relative; }
     .maturity::before {
-      content: '';
-      position: absolute;
-      top: 2rem; left: 2rem; right: 2rem;
-      height: 1px;
+      content: ''; position: absolute;
+      top: 1.8rem; left: 3rem; right: 3rem; height: 1px;
       background: linear-gradient(90deg, var(--blue-mid), var(--cyan), var(--blue-mid));
-      z-index: 0;
+      z-index: 0; opacity: 0.5;
     }
     .mat-step {
-      flex: 1;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem 1.2rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-      transition: border-color 0.3s, transform 0.3s;
+      flex: 1; background: linear-gradient(160deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem 1.3rem;
+      text-align: center; position: relative; z-index: 1;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
     }
-    .mat-step:hover { border-color: var(--blue-bright); transform: translateY(-5px); }
+    .mat-step:hover { border-color: var(--blue-bright); transform: translateY(-6px); box-shadow: var(--glow-blue); }
     .mat-dot {
-      width: 12px; height: 12px;
-      border-radius: 50%;
+      width: 14px; height: 14px; border-radius: 50%;
       background: var(--blue-bright);
-      box-shadow: 0 0 10px var(--blue-bright);
-      margin: 0 auto 1rem;
+      box-shadow: 0 0 14px var(--blue-bright), 0 0 28px rgba(59,130,246,0.3);
+      margin: 0 auto 1.1rem; position: relative;
     }
-    .mat-step h3 { font-size: 0.85rem; color: var(--cyan); margin-bottom: 0.5rem; }
-    .mat-step p { color: var(--gray); font-size: 0.82rem; }
+    .mat-dot::after {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      border: 1px solid rgba(59,130,246,0.3);
+      animation: ringPulse 2s ease-in-out infinite;
+    }
+    @keyframes ringPulse { 0%,100%{transform:scale(1);opacity:0.5} 50%{transform:scale(1.5);opacity:0} }
+    .mat-step h3 { font-size: 0.82rem; color: var(--cyan); margin-bottom: 0.5rem; letter-spacing: 0.1em; }
+    .mat-step p { color: var(--gray); font-size: 0.82rem; line-height: 1.6; }
 
     /* ── FORMULA BOX ── */
     .formula {
-      background: var(--bg3);
-      border: 1px solid var(--border2);
-      border-radius: 8px;
-      padding: 1.2rem 1.5rem;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.82rem;
-      color: var(--cyan);
-      letter-spacing: 0.05em;
-      margin-top: 1rem;
+      background: var(--bg3); border: 1px solid var(--border-cyan); border-radius: 10px;
+      padding: 1.3rem 1.7rem; font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
+      color: var(--cyan); letter-spacing: 0.06em; margin-top: 1rem;
+      box-shadow: 0 0 20px rgba(6,182,212,0.08);
     }
 
     /* ── TREND CARDS ── */
-    .trend-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1rem; }
+    .trend-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1.1rem; }
     .trend-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      transition: border-color 0.3s;
+      background: linear-gradient(145deg, var(--bg2), var(--bg3));
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
     }
-    .trend-card:hover { border-color: var(--blue-mid); }
-    .trend-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .trend-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .trend-card:hover { border-color: rgba(6,182,212,0.4); transform: translateY(-4px); box-shadow: var(--glow-cyan); }
+    .trend-card:hover::after { opacity: 1; }
+    .trend-icon { font-size: 1.9rem; margin-bottom: 0.9rem; }
     .trend-card h3 { font-size: 0.82rem; color: var(--white-dim); margin-bottom: 0.5rem; }
-    .trend-card p { color: var(--gray); font-size: 0.85rem; }
+    .trend-card p { color: var(--gray); font-size: 0.85rem; line-height: 1.65; }
 
     /* ── FOOTER ── */
     footer {
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
       border-top: 1px solid var(--border);
-      padding: 2.5rem 2rem;
+      padding: 4rem 2rem;
       text-align: center;
-      color: var(--gray-dim);
-      font-size: 0.8rem;
     }
-    footer span { color: var(--blue-bright); }
+    .footer-inner { max-width: 640px; margin: 0 auto; }
+
+    .footer-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.28em; color: var(--cyan);
+      margin-bottom: 1.6rem;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .footer-logo::before, .footer-logo::after {
+      content: ''; flex: 1; height: 1px;
+    }
+    .footer-logo::before { background: linear-gradient(90deg, transparent, var(--border2)); }
+    .footer-logo::after  { background: linear-gradient(90deg, var(--border2), transparent); }
+
+    .footer-title { color: var(--gray); font-size: 0.88rem; line-height: 1.65; margin-bottom: 1.4rem; }
+    .footer-title strong { color: var(--white-dim); font-weight: 500; }
+
+    .footer-card {
+      display: inline-flex; align-items: center; gap: 0;
+      border: 1px solid var(--border2); border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(59,130,246,0.08);
+    }
+    .footer-card-chunk {
+      padding: 0.85rem 1.5rem;
+      background: rgba(11,17,32,0.9);
+    }
+    .footer-card-chunk + .footer-card-chunk {
+      border-left: 1px solid var(--border2);
+      background: rgba(29,78,216,0.08);
+    }
+    .fc-label { font-size: 0.62rem; color: var(--gray-dim); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3px; font-family: 'Orbitron', sans-serif; }
+    .fc-value { font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: var(--white); font-weight: 600; letter-spacing: 0.04em; }
+    .fc-value.nim { color: var(--cyan); }
+
+    .footer-copy { margin-top: 1.5rem; font-size: 0.72rem; color: var(--gray-dim); letter-spacing: 0.05em; }
 
     /* ── SCROLL REVEAL ── */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
     @media(max-width:640px) {
@@ -550,6 +497,8 @@
       .maturity::before { display: none; }
       .hero-stats { flex-direction: column; gap: 0; }
       .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .footer-card { flex-direction: column; }
+      .footer-card-chunk + .footer-card-chunk { border-left: none; border-top: 1px solid var(--border2); }
     }
   </style>
 </head>
@@ -575,7 +524,7 @@
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
 
-  <div class="hero-badge">☁ Rangkuman Materi Kuliah</div>
+  <div class="hero-badge">Rangkuman Materi Kuliah</div>
 
   <h1>
     CLOUD COMPUTING
@@ -593,17 +542,14 @@
     <div class="stat"><span class="stat-n">3</span><span class="stat-l">Fase FinOps</span></div>
   </div>
 
-  <div class="scroll-down">
-    SCROLL
-    <div class="chevron"></div>
-  </div>
+  <div class="scroll-down">SCROLL<div class="chevron"></div></div>
 </section>
 
 <!-- DEFINISI -->
 <section id="definisi">
   <div class="container">
     <div class="reveal">
-      <span class="sec-tag">// 01 — Pengantar</span>
+      <span class="sec-tag">01 — Pengantar</span>
       <h2>Apa itu Cloud Computing?</h2>
       <p class="sec-desc">Teknologi komputasi terdistribusi yang memungkinkan akses layanan melalui internet secara fleksibel, efisien, dan skalabel.</p>
     </div>
@@ -628,45 +574,30 @@
 <section id="karakteristik">
   <div class="container">
     <div class="reveal">
-      <span class="sec-tag">// 02 — NIST Framework</span>
+      <span class="sec-tag">02 — NIST Framework</span>
       <h2>5 Karakteristik Cloud Computing</h2>
       <p class="sec-desc">Kelima karakteristik ini wajib ada agar suatu penyedia layanan bisa disebut Cloud Provider yang sesungguhnya.</p>
     </div>
     <div class="num-list reveal">
       <div class="num-item">
         <div class="num-badge">01</div>
-        <div>
-          <h3>Resource Pooling</h3>
-          <p>Sumber daya komputasi (storage, CPU, memory, bandwidth) dikumpulkan penyedia untuk melayani banyak pelanggan dengan model multi-tenant secara bersamaan.</p>
-        </div>
+        <div><h3>Resource Pooling</h3><p>Sumber daya komputasi (storage, CPU, memory, bandwidth) dikumpulkan penyedia untuk melayani banyak pelanggan dengan model multi-tenant secara bersamaan.</p></div>
       </div>
       <div class="num-item">
         <div class="num-badge">02</div>
-        <div>
-          <h3>Broad Network Access</h3>
-          <p>Layanan tersedia melalui jaringan dan dapat diakses berbagai perangkat: smartphone, tablet, laptop, workstation, dan perangkat lainnya.</p>
-        </div>
+        <div><h3>Broad Network Access</h3><p>Layanan tersedia melalui jaringan dan dapat diakses berbagai perangkat: smartphone, tablet, laptop, workstation, dan perangkat lainnya.</p></div>
       </div>
       <div class="num-item">
         <div class="num-badge">03</div>
-        <div>
-          <h3>Measured Service</h3>
-          <p>Tersedia monitoring otomatis untuk mengoptimasi pemakaian. Dapat memantau bandwidth, storage, processing, dan jumlah pengguna aktif secara real-time.</p>
-        </div>
+        <div><h3>Measured Service</h3><p>Tersedia monitoring otomatis untuk mengoptimasi pemakaian. Dapat memantau bandwidth, storage, processing, dan jumlah pengguna aktif secara real-time.</p></div>
       </div>
       <div class="num-item">
         <div class="num-badge">04</div>
-        <div>
-          <h3>Rapid Elasticity</h3>
-          <p>Kapasitas layanan dapat dinaikkan atau diturunkan secara dinamis sesuai kebutuhan — tersedia tidak terbatas dan dapat dipilih kapan saja.</p>
-        </div>
+        <div><h3>Rapid Elasticity</h3><p>Kapasitas layanan dapat dinaikkan atau diturunkan secara dinamis sesuai kebutuhan — tersedia tidak terbatas dan dapat dipilih kapan saja.</p></div>
       </div>
       <div class="num-item">
         <div class="num-badge">05</div>
-        <div>
-          <h3>Self Service</h3>
-          <p>Cloud Consumer dapat mengkonfigurasi layanan secara mandiri melalui sistem, tanpa interaksi langsung dengan Cloud Provider. Konfigurasi tersedia otomatis dan instan.</p>
-        </div>
+        <div><h3>Self Service</h3><p>Cloud Consumer dapat mengkonfigurasi layanan secara mandiri melalui sistem, tanpa interaksi langsung dengan Cloud Provider. Konfigurasi tersedia otomatis dan instan.</p></div>
       </div>
     </div>
   </div>
@@ -678,7 +609,7 @@
 <section id="layanan">
   <div class="container">
     <div class="reveal">
-      <span class="sec-tag">// 03 — Model Layanan</span>
+      <span class="sec-tag">03 — Model Layanan</span>
       <h2>Tiga Jenis Layanan Cloud</h2>
       <p class="sec-desc">NIST membagi layanan Cloud Computing ke dalam tiga kategori berdasarkan tingkatan sumber daya yang disediakan kepada pengguna.</p>
     </div>
@@ -686,23 +617,23 @@
       <div class="card">
         <span class="card-icon">📦</span>
         <h3>SaaS</h3>
-        <p style="color:var(--cyan);font-size:0.7rem;letter-spacing:0.12em;margin-bottom:0.8rem;">SOFTWARE AS A SERVICE</p>
+        <p style="color:var(--cyan);font-size:0.68rem;letter-spacing:0.14em;margin-bottom:0.9rem;text-transform:uppercase">Software as a Service</p>
         <p>Pelanggan menggunakan software yang disediakan cloud provider. Bayar sesuai pemakaian, tanpa perlu membeli lisensi.</p>
-        <p style="margin-top:0.8rem;font-size:0.82rem;color:var(--gray-dim)">Gmail, Google Docs, Office 365, Facebook, Skype</p>
+        <p style="margin-top:0.9rem;font-size:0.82rem;color:var(--gray-dim)">Gmail, Google Docs, Office 365, Facebook, Skype</p>
       </div>
       <div class="card">
         <span class="card-icon">🔧</span>
         <h3>PaaS</h3>
-        <p style="color:var(--cyan);font-size:0.7rem;letter-spacing:0.12em;margin-bottom:0.8rem;">PLATFORM AS A SERVICE</p>
+        <p style="color:var(--cyan);font-size:0.68rem;letter-spacing:0.14em;margin-bottom:0.9rem;text-transform:uppercase">Platform as a Service</p>
         <p>Menyewa "lingkungan" untuk menjalankan aplikasi. Developer fokus pada pengembangan tanpa memikirkan infrastruktur.</p>
-        <p style="margin-top:0.8rem;font-size:0.82rem;color:var(--gray-dim)">Amazon Web Services, Windows Azure, Google App Engine</p>
+        <p style="margin-top:0.9rem;font-size:0.82rem;color:var(--gray-dim)">Amazon Web Services, Windows Azure, Google App Engine</p>
       </div>
       <div class="card">
         <span class="card-icon">🖥️</span>
         <h3>IaaS</h3>
-        <p style="color:var(--cyan);font-size:0.7rem;letter-spacing:0.12em;margin-bottom:0.8rem;">INFRASTRUCTURE AS A SERVICE</p>
+        <p style="color:var(--cyan);font-size:0.68rem;letter-spacing:0.14em;margin-bottom:0.9rem;text-transform:uppercase">Infrastructure as a Service</p>
         <p>Menyewa infrastruktur IT (CPU, storage, RAM, bandwidth). Tidak perlu hardware fisik, konfigurasi fleksibel.</p>
-        <p style="margin-top:0.8rem;font-size:0.82rem;color:var(--gray-dim)">Amazon EC2, Rackspace Cloud, Windows Azure</p>
+        <p style="margin-top:0.9rem;font-size:0.82rem;color:var(--gray-dim)">Amazon EC2, Rackspace Cloud, Windows Azure</p>
       </div>
     </div>
   </div>
@@ -714,7 +645,7 @@
 <section id="deployment">
   <div class="container">
     <div class="reveal">
-      <span class="sec-tag">// 04 — Deployment Model</span>
+      <span class="sec-tag">04 — Deployment Model</span>
       <h2>Empat Model Deployment</h2>
       <p class="sec-desc">Pilihan deployment cloud disesuaikan dengan kebutuhan keamanan, biaya, dan fleksibilitas organisasi.</p>
     </div>
@@ -723,43 +654,42 @@
         <span class="card-icon">🌍</span>
         <h3>Public Cloud</h3>
         <p>Layanan untuk masyarakat umum. Tersedia gratis (Gmail, Facebook) atau berbayar (Office365, Salesforce).</p>
-        <p class="pro" style="margin-top:0.8rem">✓ Tidak perlu investasi infrastruktur</p>
+        <p class="pro" style="margin-top:0.9rem">✓ Tidak perlu investasi infrastruktur</p>
         <p class="con">✗ Tergantung kualitas koneksi internet</p>
       </div>
       <div class="card">
         <span class="card-icon">🔒</span>
         <h3>Private Cloud</h3>
         <p>Layanan khusus internal organisasi. Departemen IT berperan sebagai service provider internal.</p>
-        <p class="pro" style="margin-top:0.8rem">✓ Hemat bandwidth & proses bisnis lebih mandiri</p>
+        <p class="pro" style="margin-top:0.9rem">✓ Hemat bandwidth &amp; proses bisnis lebih mandiri</p>
         <p class="con">✗ Investasi besar untuk infrastruktur sendiri</p>
       </div>
       <div class="card">
         <span class="card-icon">⚡</span>
         <h3>Hybrid Cloud</h3>
-        <p>Gabungan Public & Private Cloud. Contoh: Office365 (public) + Active Directory lokal (private).</p>
-        <p class="pro" style="margin-top:0.8rem">✓ Keamanan data terjamin & fleksibel</p>
+        <p>Gabungan Public &amp; Private Cloud. Contoh: Office365 (public) + Active Directory lokal (private).</p>
+        <p class="pro" style="margin-top:0.9rem">✓ Keamanan data terjamin &amp; fleksibel</p>
         <p class="con">✗ Integrasi internet perlu perencanaan matang</p>
       </div>
       <div class="card">
         <span class="card-icon">🤝</span>
         <h3>Community Cloud</h3>
         <p>Dibangun eksklusif untuk komunitas dengan kepentingan yang sama: standar keamanan, aturan, atau compliance.</p>
-        <p class="pro" style="margin-top:0.8rem">✓ Kolaborasi antar organisasi sejenis</p>
+        <p class="pro" style="margin-top:0.9rem">✓ Kolaborasi antar organisasi sejenis</p>
         <p class="con">✗ Ketergantungan antar organisasi</p>
       </div>
     </div>
 
-    <!-- Tantangan -->
     <div style="margin-top:3.5rem" class="reveal">
-      <span class="sec-tag">// Tantangan</span>
+      <span class="sec-tag">Tantangan</span>
       <h2>Tantangan Cloud Computing</h2>
-      <div class="challenge-grid" style="margin-top:1.2rem">
+      <div class="challenge-grid" style="margin-top:1.3rem">
         <div class="challenge-item">
           <h3>🌐 Ketergantungan Internet</h3>
           <p>Akses ke cloud membutuhkan koneksi stabil. Gangguan jaringan langsung berdampak pada akses data dan layanan.</p>
         </div>
         <div class="challenge-item">
-          <h3>🛡️ Keamanan & Privasi</h3>
+          <h3>🛡️ Keamanan &amp; Privasi</h3>
           <p>Risiko kebocoran data dan serangan siber tetap ada meski penyedia cloud menawarkan enkripsi dan firewall.</p>
         </div>
         <div class="challenge-item">
@@ -769,24 +699,23 @@
       </div>
     </div>
 
-    <!-- Tren -->
     <div style="margin-top:3.5rem" class="reveal">
-      <span class="sec-tag">// Tren Terkini</span>
+      <span class="sec-tag">Tren Terkini</span>
       <h2>Tren Cloud Computing</h2>
-      <div class="trend-grid" style="margin-top:1.2rem">
+      <div class="trend-grid" style="margin-top:1.3rem">
         <div class="trend-card">
           <div class="trend-icon">🔀</div>
-          <h3>Hybrid & Multi-Cloud</h3>
+          <h3>Hybrid &amp; Multi-Cloud</h3>
           <p>Penggunaan beberapa layanan cloud dari penyedia berbeda semakin populer. Contoh: AWS untuk storage, Google Cloud untuk analitik, Azure untuk pengembangan aplikasi.</p>
         </div>
         <div class="trend-card">
           <div class="trend-icon">🤖</div>
-          <h3>AI & Machine Learning</h3>
+          <h3>AI &amp; Machine Learning</h3>
           <p>Cloud mengintegrasikan AI/ML untuk otomatisasi dan analisis data. Google Cloud AI Platform dan AWS SageMaker memudahkan deployment model AI tanpa infrastruktur kompleks.</p>
         </div>
         <div class="trend-card">
           <div class="trend-icon">🐳</div>
-          <h3>Cloud Native & Container</h3>
+          <h3>Cloud Native &amp; Container</h3>
           <p>Teknologi container seperti Docker dan Kubernetes mempermudah pengembangan, deployment, dan scaling aplikasi cloud native secara efisien.</p>
         </div>
       </div>
@@ -800,12 +729,11 @@
 <section id="finops">
   <div class="container">
     <div class="reveal">
-      <span class="sec-tag">// 05 — Financial Operations</span>
+      <span class="sec-tag">05 — Financial Operations</span>
       <h2>Pengantar FinOps</h2>
       <p class="sec-desc">FinOps menyatukan tim Teknologi, Keuangan, dan Bisnis untuk memaksimalkan nilai dari setiap investasi cloud — bukan sekadar memotong biaya.</p>
     </div>
 
-    <!-- Evolusi Biaya -->
     <div class="grid-2 reveal" style="margin-bottom:3rem">
       <div class="card">
         <span class="card-icon">🏢</span>
@@ -819,40 +747,27 @@
       </div>
     </div>
 
-    <!-- Krisis -->
     <div class="reveal" style="margin-bottom:3rem">
-      <span class="sec-tag">// Krisis Pemborosan</span>
+      <span class="sec-tag">Krisis Pemborosan</span>
       <h2>Cloud Waste Global</h2>
       <div class="stat-row">
-        <div class="stat-box">
-          <div class="stat-big red">32%</div>
-          <div class="stat-box-label">Rata-rata Cloud Waste dari Anggaran</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-big orange">$44.5M</div>
-          <div class="stat-box-label">Total Waste Estimasi 2025</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-big blue">82%</div>
-          <div class="stat-box-label">Workload Over-provisioned</div>
-        </div>
+        <div class="stat-box"><div class="stat-big red">32%</div><div class="stat-box-label">Rata-rata Cloud Waste dari Anggaran</div></div>
+        <div class="stat-box"><div class="stat-big orange">$44.5M</div><div class="stat-box-label">Total Waste Estimasi 2025</div></div>
+        <div class="stat-box"><div class="stat-big blue">82%</div><div class="stat-box-label">Workload Over-provisioned</div></div>
       </div>
-      <p style="color:var(--gray-dim);font-size:0.82rem;margin-top:1rem;font-style:italic">
-        * Hampir sepertiga biaya Cloud di dunia terbuang sia-sia karena sumber daya idle atau tidak efisien.
-      </p>
+      <p style="color:var(--gray-dim);font-size:0.8rem;margin-top:1.1rem;font-style:italic">* Hampir sepertiga biaya Cloud di dunia terbuang sia-sia karena sumber daya idle atau tidak efisien.</p>
     </div>
 
-    <!-- 3 Fase -->
     <div class="reveal">
-      <span class="sec-tag">// Framework FinOps</span>
+      <span class="sec-tag">Framework FinOps</span>
       <h2>3 Fase Operasional</h2>
     </div>
-    <div class="phase-grid reveal" style="margin-top:1.2rem">
+    <div class="phase-grid reveal" style="margin-top:1.3rem">
       <div class="phase-card">
         <div class="phase-num">FASE // 01</div>
         <h3>INFORM</h3>
         <ul class="phase-list">
-          <li><strong>Tagging</strong> — Labeling setiap resource untuk identifikasi pemilik & proyek</li>
+          <li><strong>Tagging</strong> — Labeling setiap resource untuk identifikasi pemilik &amp; proyek</li>
           <li><strong>Visibility</strong> — Dashboard real-time memantau lonjakan biaya instan</li>
           <li><strong>Allocation</strong> — Biaya dibebankan ke departemen yang tepat (Chargeback)</li>
         </ul>
@@ -871,68 +786,45 @@
         <h3>OPERATE</h3>
         <ul class="phase-list">
           <li><strong>Automated Governance</strong> — Hapus resource idle di luar jam kerja otomatis</li>
-          <li><strong>KPI & Metrics</strong> — Efisiensi biaya jadi metrik performa Engineering</li>
+          <li><strong>KPI &amp; Metrics</strong> — Efisiensi biaya jadi metrik performa Engineering</li>
           <li><strong>Policy Enforcement</strong> — Aturan ketat pembuatan resource berbiaya tinggi</li>
         </ul>
       </div>
     </div>
 
-    <!-- Stakeholder -->
     <div style="margin-top:3.5rem" class="reveal">
-      <span class="sec-tag">// Pemangku Kepentingan</span>
+      <span class="sec-tag">Pemangku Kepentingan</span>
       <h2>Siapa yang Terlibat?</h2>
-      <div class="table-wrap" style="margin-top:1.2rem">
+      <div class="table-wrap" style="margin-top:1.3rem">
         <table>
-          <thead>
-            <tr>
-              <th>Persona</th>
-              <th>Tanggung Jawab</th>
-              <th>Fokus FinOps</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Persona</th><th>Tanggung Jawab</th><th>Fokus FinOps</th></tr></thead>
           <tbody>
-            <tr><td>Engineering</td><td>Membangun & mengelola infrastruktur</td><td>Efisiensi & Rightsizing</td></tr>
-            <tr><td>Finance</td><td>Manajemen anggaran & pelaporan</td><td>Prediksi biaya & Alokasi anggaran</td></tr>
-            <tr><td>Product Owner</td><td>Strategi produk & nilai pasar</td><td>Analisis biaya per fitur</td></tr>
-            <tr><td>Executive</td><td>Keputusan strategis organisasi</td><td>ROI & Pertumbuhan bisnis</td></tr>
+            <tr><td>Engineering</td><td>Membangun &amp; mengelola infrastruktur</td><td>Efisiensi &amp; Rightsizing</td></tr>
+            <tr><td>Finance</td><td>Manajemen anggaran &amp; pelaporan</td><td>Prediksi biaya &amp; Alokasi anggaran</td></tr>
+            <tr><td>Product Owner</td><td>Strategi produk &amp; nilai pasar</td><td>Analisis biaya per fitur</td></tr>
+            <tr><td>Executive</td><td>Keputusan strategis organisasi</td><td>ROI &amp; Pertumbuhan bisnis</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- Unit Economics -->
     <div style="margin-top:3.5rem" class="reveal">
-      <span class="sec-tag">// Unit Economics</span>
+      <span class="sec-tag">Unit Economics</span>
       <h2>Mengukur Nilai Bisnis</h2>
-      <div class="card" style="max-width:600px;margin-top:1.2rem">
+      <div class="card" style="max-width:600px;margin-top:1.3rem">
         <p>FinOps tidak hanya bertanya <em style="color:var(--white-dim)">"Berapa biayanya?"</em>, tetapi:</p>
-        <p style="font-size:1.1rem;color:var(--white);margin:0.8rem 0;font-weight:500">"Berapa biaya per satu transaksi bisnis?"</p>
-        <div class="formula">
-          Unit Cost = Total Cloud Spend ÷ Business Units (Users / Orders / etc.)
-        </div>
+        <p style="font-size:1.1rem;color:var(--white);margin:0.9rem 0;font-weight:500">"Berapa biaya per satu transaksi bisnis?"</p>
+        <div class="formula">Unit Cost = Total Cloud Spend ÷ Business Units (Users / Orders / etc.)</div>
       </div>
     </div>
 
-    <!-- Maturity -->
     <div style="margin-top:3.5rem" class="reveal">
-      <span class="sec-tag">// Tingkat Kematangan</span>
+      <span class="sec-tag">Tingkat Kematangan</span>
       <h2>FinOps Maturity Model</h2>
-      <div class="maturity" style="margin-top:1.5rem">
-        <div class="mat-step">
-          <div class="mat-dot"></div>
-          <h3>CRAWL</h3>
-          <p>Mulai dengan visibilitas dasar dan tagging. Masih banyak proses manual.</p>
-        </div>
-        <div class="mat-step">
-          <div class="mat-dot"></div>
-          <h3>WALK</h3>
-          <p>Kebijakan optimasi dijalankan rutin. Kolaborasi antar tim terbentuk.</p>
-        </div>
-        <div class="mat-step">
-          <div class="mat-dot"></div>
-          <h3>RUN</h3>
-          <p>Otomasi penuh. Biaya cloud dihitung sebagai nilai strategis bisnis real-time.</p>
-        </div>
+      <div class="maturity" style="margin-top:1.6rem">
+        <div class="mat-step"><div class="mat-dot"></div><h3>CRAWL</h3><p>Mulai dengan visibilitas dasar dan tagging. Masih banyak proses manual.</p></div>
+        <div class="mat-step"><div class="mat-dot"></div><h3>WALK</h3><p>Kebijakan optimasi dijalankan rutin. Kolaborasi antar tim terbentuk.</p></div>
+        <div class="mat-step"><div class="mat-dot"></div><h3>RUN</h3><p>Otomasi penuh. Biaya cloud dihitung sebagai nilai strategis bisnis real-time.</p></div>
       </div>
     </div>
   </div>
@@ -940,9 +832,26 @@
 
 <div class="divider"></div>
 
+<!-- FOOTER -->
 <footer>
-  <p>Rangkuman Materi Kuliah — <span>Cloud Computing &amp; Introduction to FinOps</span></p>
-  <p style="margin-top:0.4rem">Dibuat untuk keperluan akademis ☁</p>
+  <div class="footer-inner">
+    <div class="footer-logo">CLOUD COMPUTING &amp; FINOPS</div>
+
+    <p class="footer-title">
+      Rangkuman Materi Kuliah — <strong>Cloud Computing &amp; Introduction to FinOps</strong>
+    </p>
+
+    <div class="footer-card">
+      <div class="footer-card-chunk">
+        <div class="fc-label">Dibuat oleh</div>
+        <div class="fc-value">Kharista Dwi Khomariyah</div>
+      </div>
+      <div class="footer-card-chunk">
+        <div class="fc-label">NIM</div>
+        <div class="fc-value nim">23523232</div>
+      </div>
+    </div>
+  </div>
 </footer>
 
 <script>
